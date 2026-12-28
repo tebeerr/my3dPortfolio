@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Mail, Github, Linkedin, MapPin, Send, Check, AlertCircle } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -121,10 +121,11 @@ export function Contact() {
               </div>
 
               <div>
-                <label className="mb-2 block font-mono text-[10px] uppercase tracking-widest text-ink-muted">
+                <label htmlFor="contact-message" className="mb-2 block font-mono text-[10px] uppercase tracking-widest text-ink-muted">
                   Message
                 </label>
                 <textarea
+                  id="contact-message"
                   required
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -261,13 +262,16 @@ function FormField({
   placeholder: string;
   required?: boolean;
 }) {
+  const id = useId();
+
   return (
     <div>
-      <label className="mb-2 block font-mono text-[10px] uppercase tracking-widest text-ink-muted">
+      <label htmlFor={id} className="mb-2 block font-mono text-[10px] uppercase tracking-widest text-ink-muted">
         {label}
         {required && <span className="text-accent"> *</span>}
       </label>
       <input
+        id={id}
         type={type}
         required={required}
         value={value}
