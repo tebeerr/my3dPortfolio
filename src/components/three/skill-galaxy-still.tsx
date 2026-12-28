@@ -25,8 +25,8 @@ function StillOrbit({ group, index }: { group: SkillGroup; index: number }) {
         vectorEffect="non-scaling-stroke"
       />
       {group.skills.map((skill, i) => {
-        // Offset per orbit so nodes don't line up across orbits
-        const angle = (i / group.skills.length) * Math.PI * 2 + index * 0.9 + 0.4;
+        // Offsets keep nodes clear of the core, the legend and each other
+        const angle = (i / group.skills.length) * Math.PI * 2 + 0.63 + index * 0.64;
         const x = (Math.cos(angle) * rx).toFixed(2);
         const y = (Math.sin(angle) * ry).toFixed(2);
         const size = 0.08 + (skill.level / 100) * 0.12;

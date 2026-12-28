@@ -20,9 +20,9 @@ export function HeroStill() {
         <radialGradient id="hero-still-rim">
           <stop offset="0" stopColor="#64ffda" stopOpacity="0.05" />
           <stop offset="0.6" stopColor="#64ffda" stopOpacity="0.07" />
-          <stop offset="0.8" stopColor="#64ffda" stopOpacity="0.16" />
-          <stop offset="0.92" stopColor="#64ffda" stopOpacity="0.36" />
-          <stop offset="1" stopColor="#64ffda" stopOpacity="0.75" />
+          <stop offset="0.8" stopColor="#64ffda" stopOpacity="0.12" />
+          <stop offset="0.92" stopColor="#64ffda" stopOpacity="0.26" />
+          <stop offset="1" stopColor="#64ffda" stopOpacity="0.55" />
         </radialGradient>
         <pattern
           id="hero-still-scanlines"
@@ -34,8 +34,8 @@ export function HeroStill() {
         </pattern>
       </defs>
 
-      <StarField count={130} width={5.2} height={5.2} size={0.014} stroke="#e6f1ff" opacity={0.5} />
-      <StarField count={90} width={5.2} height={5.2} size={0.024} seed={400} stroke="#64ffda" opacity={0.6} />
+      <StarField count={200} width={8} height={5.2} size={0.014} stroke="#e6f1ff" opacity={0.5} />
+      <StarField count={140} width={8} height={5.2} size={0.024} seed={400} stroke="#64ffda" opacity={0.6} />
 
       <g stroke="#64ffda" strokeOpacity={0.22}>
         <Wireframe side="back" />
