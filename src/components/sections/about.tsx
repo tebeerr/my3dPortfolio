@@ -150,13 +150,13 @@ export function About() {
                 />
                 <StatCard
                   icon={<Code2 size={16} />}
-                  value="2+"
+                  value="3+"
                   label="Years coding"
                 />
                 <StatCard
                   icon={<Shield size={16} />}
                   value="ING-SSIR"
-                  label="TEK-UP 2026"
+                  label="TEK-UP 2027"
                 />
                 <StatCard
                   icon={<MapPin size={16} />}
@@ -171,15 +171,15 @@ export function About() {
                 <p className="mono-label mb-3">Current focus</p>
                 <ul className="space-y-2 text-sm text-ink-muted">
                   <FocusItem>
-                    Open source web applications penetration testing — OWASP
+                    Web application pentesting — taking Sentinel from a local VM to AWS
                   </FocusItem>
                   <FocusItem>
-                    SOC analyst preparation — Wazuh, SIEM workflows, alert
-                    engineering
+                    SOC work — Wazuh alert triage and indicator enrichment over
+                    MCP
                   </FocusItem>
                   <FocusItem>
-                    AI-augmented security tooling — ML detectors, RAG-backed
-                    threat intel
+                    DevSecOps — a GitLab CI pipeline that scans and hardens a
+                    deliberately vulnerable app
                   </FocusItem>
                 </ul>
               </div>

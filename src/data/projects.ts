@@ -13,59 +13,79 @@ export type Project = {
   featured: boolean;
 };
 
+// Newest work first: the grid renders projects in this order.
 export const projects: Project[] = [
   {
-    slug: "Automated-Web-Penetration-Testing-Platform",
-    title: "Automated-Web-Penetration-Testing-Platform",
-    tagline: "Automated web pentest platform with real-time reporting",
+    slug: "mcp-threat-intelligence",
+    title: "Threat Intelligence MCP Server",
+    tagline: "IOC triage from Claude, with explainable verdicts",
     description:
-      "A web app lets you kick off a scan against a target URL, watch it progress phase-by-phase in real time, and review the findings and generated reports without touching a terminal.",
+      "A local MCP server that lets Claude check IPs, domains, URLs and file hashes against several threat-intelligence sources, then returns a verdict you can trace back to a rule.",
     longDescription:
-      "Sentinel is a full-stack wrapper around PentestKit, a Python CLI scanner that chains together industry-standard recon and vulnerability tools into one automated 10-phase engagement. The web app lets you kick off a scan against a target URL, watch it progress phase-by-phase in real time, and review the findings and generated reports without touching a terminal.Authorized use only. Only run Sentinel against targets you own or have explicit written permission to test. Unauthorized scanning is illegal. Sentinel currently has no built-in domain-ownership verification or SSRF protection — see Known limitations below.",
-    stack: ["Python", "subfinder", "host", "Dig", "WHOIS", "katana scanner", "nmap", "nikto", "sqlmap", "gobuster", "sslscan", "wafw00f", "whatweb"],
+      "The server gathers evidence from AlienVault OTX, URLhaus, VirusTotal and MITRE ATT&CK, correlates it, and applies four explicit risk rules. No LLM runs inside it: Claude picks the tool and writes the summary, while every verdict stays deterministic. It only makes passive lookups and rejects internal addresses before any external call. It can also extract indicators from Wazuh alerts; that connector is tested with mocks and has not yet run against a live indexer.",
+    stack: ["Python", "MCP", "VirusTotal", "AlienVault OTX", "URLhaus", "MITRE ATT&CK", "Wazuh", "SQLite"],
     category: "Security",
     highlights: [
-      "Automated 10-phase web penetration testing",
-      "Real-time scan progress and reporting",
-      "Full-stack web interface for CLI scanner",
+      "Five MCP tools for indicators, ATT&CK techniques and Wazuh alerts",
+      "Sources queried in parallel, so one failing source never blocks a report",
+      "Private and internal values never leave the machine",
+    ],
+    github: "https://github.com/tebeerr/mcp-threat-intelligence-server",
+    year: "2026",
+    featured: true,
+  },
+  {
+    slug: "sentinel",
+    title: "Sentinel",
+    tagline: "Automated web pentest console",
+    description:
+      "Start a scan against an authorized target, follow its 10 phases live, and review the findings and reports without touching a terminal.",
+    longDescription:
+      "Sentinel is a React and Node.js console around PentestKit, a Python engine that chains tools such as nmap, gobuster, nikto and sqlmap into one 10-phase engagement. Findings stream to the dashboard while the scan runs. Recent work split the engine into a modular package and added user accounts, Google sign-in, a searchable scan history and a redesigned HTML report. For authorized targets only.",
+    stack: ["React 19", "TypeScript", "Node.js", "Python", "SQLite", "Docker", "nmap", "sqlmap", "nikto", "gobuster"],
+    category: "Security",
+    highlights: [
+      "Live findings streamed to the dashboard during a scan",
+      "Accounts with scrypt password hashing and Google sign-in",
+      "Scan history with filters, plus JSON and HTML reports",
     ],
     github: "https://github.com/tebeerr/auto-pentest",
     year: "2026",
     featured: true,
   },
   {
-    slug: "ragfy",
-    title: "RAGfy",
-    tagline: "LLM chatbot with retrieval-augmented generation",
+    slug: "valuer",
+    title: "Valuer",
+    tagline: "Used-car price prediction dashboard",
     description:
-      "A Python chatbot powered by LLaMA, LangChain and Groq with a full RAG architecture. Query your own documents in natural language.",
+      "Enter a car's details and get a predicted price in Tunisian dinars, recalculated as you type, with the reasons behind it.",
     longDescription:
-      "RAGfy combines a Groq-accelerated LLaMA backend with LangChain orchestration to build a context-aware document chatbot. Documents are chunked, embedded and indexed locally, then retrieved at query time to ground every response in source material. Streamlit front-end with persistent chat history.",
-    stack: ["Python", "LangChain", "LLaMA", "Groq", "Streamlit", "FAISS"],
+      "Valuer is a team project that turns a machine-learning notebook into a usable product. A FastAPI service trains and serves linear and Lasso regression models on 8,510 CarDekho listings, and a React dashboard shows the estimate, an 80% price band and what each input contributes. The models learned Indian prices that are converted to dinars, so estimates do not reflect the Tunisian market.",
+    stack: ["Python", "scikit-learn", "FastAPI", "React", "TypeScript", "Vite"],
     category: "AI/ML",
     highlights: [
-      "Sub-second retrieval over user document corpus",
-      "Streaming responses via Groq inference",
-      "Pluggable embedding + vector store layer",
+      "R² of 0.815 on held-out prices with linear regression",
+      "Exact per-feature breakdown of every estimate",
+      "Price curve across model years",
     ],
-    github: "https://github.com/tebeerr/RAGfy",
-    year: "2025",
+    github: "https://github.com/tebeerr/price_cars_predictor",
+    year: "2026",
     featured: true,
   },
   {
-    slug: "ATS Resume Analyzer",
+    slug: "ats-resume-analyzer",
     title: "ATS Resume Analyzer",
-    tagline: "Automated applicant tracking system for resume evaluation",
+    tagline: "Private, explainable resume scoring",
     description:
-      "A local, deterministic resume-review tool that estimates ATS compatibility. It accepts PDF and DOCX resumes, optionally matches them to a job description, stores results locally in SQLite, and exports a readable report.",
+      "Upload a PDF or DOCX resume, compare it with a job description, and see what lowers its ATS compatibility score.",
     longDescription:
-      "ATS Resume Analyzer is a Python tool that evaluates resumes for compatibility with applicant tracking systems (ATS). It accepts PDF and DOCX resumes, optionally matches them to a job description, stores results locally in SQLite, and exports a readable report. The tool uses deterministic parsing and scoring to provide actionable feedback on resume formatting, keyword usage, and overall ATS-friendliness.",
-    stack: ["Python", "Typescript", "Tailwind CSS", "PDF parsing", "DOCX parsing", "SQLite", "Resume analysis"],
+      "A local-first app for checking how clearly a resume can be parsed and how closely it matches a job. FastAPI parses the document in memory and scores it with deterministic rules, and a React dashboard explains each issue. The analysis history stays in a local SQLite database. The score is an explainable signal, not an employer's own rating.",
+    stack: ["React", "TypeScript", "FastAPI", "Python", "SQLAlchemy", "SQLite", "Docker"],
     category: "Full-Stack",
     highlights: [
-      "Sub-second retrieval over user document corpus",
-      "Streaming responses via Groq inference",
-      "Pluggable embedding + vector store layer",
+      "Separate scores for parsing, keywords, job match, skills and formatting",
+      "Files checked by extension, MIME type, signature and size",
+      "Analysis history with text report export",
     ],
     github: "https://github.com/tebeerr/perso-ats",
     year: "2026",
@@ -74,20 +94,20 @@ export const projects: Project[] = [
   {
     slug: "facelock",
     title: "FaceLock",
-    tagline: "Biometric face-recognition access control",
+    tagline: "Face recognition for Windows sessions",
     description:
-      "Python facial-recognition security system for access control using computer vision and feature-vector matching.",
+      "Local face recognition that guards a Windows session and locks it when the enrolled user leaves or a stranger appears.",
     longDescription:
-      "FaceLock builds a face-recognition pipeline on top of OpenCV and dlib. Faces are detected, aligned and encoded into 128-dim feature vectors, then compared against an authorized roster. Designed as a drop-in auth layer for physical access or kiosk login.",
-    stack: ["Python", "OpenCV", "dlib", "NumPy", "Machine Learning"],
+      "FaceLock replaces password-based screen locking with face recognition that runs entirely on the device. A guardian loop watches who is at the screen, and a fullscreen guard checks the face at logon. Face embeddings are encrypted with AES-256-GCM in a local SQLite database, and audit logs are signed to reveal tampering. An academic prototype, not a replacement for Windows sign-in.",
+    stack: ["Python", "OpenCV", "dlib", "SQLite", "AES-256-GCM", "PyInstaller"],
     category: "Security",
     highlights: [
-      "Real-time face detection + alignment",
-      "Encoder-distance authorization logic",
-      "Local-first — no cloud dependency",
+      "Encrypted face embeddings, with no raw images stored",
+      "Role-based access and HMAC-signed audit logs",
+      "Built-in FAR, FRR and EER evaluation",
     ],
     github: "https://github.com/tebeerr/FaceLock",
-    year: "2024",
+    year: "2026",
     featured: true,
   },
   {
@@ -109,22 +129,41 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "ragfy",
+    title: "RAGfy",
+    tagline: "LLM chatbot with retrieval-augmented generation",
+    description:
+      "A Python chatbot powered by LLaMA, LangChain and Groq with a full RAG architecture. Query your own documents in natural language.",
+    longDescription:
+      "RAGfy combines a Groq-accelerated LLaMA backend with LangChain orchestration to build a context-aware document chatbot. Documents are chunked, embedded and indexed locally, then retrieved at query time to ground every response in source material. Streamlit front-end with an editable chat history.",
+    stack: ["Python", "LangChain", "LLaMA", "Groq", "Streamlit", "FAISS"],
+    category: "AI/ML",
+    highlights: [
+      "Answers grounded in the documents you upload",
+      "Fast inference through the Groq API",
+      "Local embeddings indexed with FAISS",
+    ],
+    github: "https://github.com/tebeerr/RAGfy",
+    year: "2025",
+    featured: true,
+  },
+  {
     slug: "safeclub",
     title: "SafeClub",
-    tagline: "Decentralized club management on Ethereum",
+    tagline: "On-chain treasury for a student club",
     description:
-      "Web3 smart-contract platform for club management built with Solidity, deployed on Ethereum testnet.",
+      "A Solidity treasury contract for a student club: members propose expenses, vote on them, and the contract pays the approved ones.",
     longDescription:
-      "SafeClub uses Solidity smart contracts to manage member onboarding, dues and governance for clubs without a central administrator. A JavaScript front-end signs transactions via Web3.js, giving members verifiable ownership of their stake.",
-    stack: ["Solidity", "JavaScript", "Web3.js", "Ethereum"],
+      "SafeClub holds a club's funds in a smart contract instead of one person's account. The owner manages the member list, any member can submit a spending proposal with a deadline, and each member votes once. A proposal with a majority of the votes cast can be executed, which sends the funds and records the payment on-chain.",
+    stack: ["Solidity", "Hardhat", "OpenZeppelin", "Ethereum", "JavaScript"],
     category: "Web3",
     highlights: [
-      "On-chain member registry",
-      "Governance via signed transactions",
+      "One vote per member on each proposal",
+      "Payouts protected against reentrancy",
       "Hardhat test suite",
     ],
     github: "https://github.com/tebeerr/safeClub--Solidity-",
-    year: "2024",
+    year: "2025",
     featured: false,
   },
   {
@@ -168,18 +207,18 @@ export const projects: Project[] = [
     title: "Système de Gestion des Cours",
     tagline: "Student course management platform",
     description:
-      "Full-stack academic platform for managing student courses, grades, scheduling and admin workflows.",
+      "A Symfony platform where administrators, professors and students manage classes, courses, enrolments and exam grades.",
     longDescription:
-      "PHP/MySQL platform serving students, instructors and administrators. Role-based dashboards, grade publishing, schedule generation, and import/export pipelines. Built as a teaching tool for university-scale rollout.",
-    stack: ["PHP", "MySQL", "HTML5", "Bootstrap"],
+      "A Symfony 6.4 application with a separate space for each role. Administrators manage users and assign students to classes, professors run courses and publish exam grades, and students follow their own classes. Doctrine handles the MySQL data model and Twig renders the interface.",
+    stack: ["PHP", "Symfony 6.4", "Doctrine", "MySQL", "Twig"],
     category: "Full-Stack",
     highlights: [
-      "Role-based access control",
-      "Schedule conflict detection",
-      "CSV/Excel import-export",
+      "Role hierarchy for administrators, professors and students",
+      "Exam creation and grade entry",
+      "Student enrolment by class",
     ],
     github: "https://github.com/tebeerr/Systeme-de-Gestion-des-Cours-etudiants",
-    year: "2023",
+    year: "2025",
     featured: false,
   },
 ];

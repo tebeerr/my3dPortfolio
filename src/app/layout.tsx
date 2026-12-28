@@ -5,6 +5,7 @@ import { Cursor } from "@/components/layout/cursor";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll-provider";
+import { SITE_URL } from "@/data/site";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -34,13 +35,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ramziteber.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Ramzi Teber — Full-Stack Developer & Cybersecurity Engineer",
     template: "%s · Ramzi Teber",
   },
   description:
-    "Ramzi Teber (RAMSEES) — Engineering student in IT Systems Security & Networks at TEK-UP, full-stack developer at KARMA SOLUTION. Building secure, scalable systems with Angular, Python, AI and cloud.",
+    "Ramzi Teber (RAMSEES) — Engineering student in IT Systems Security & Networks at TEK-UP and full-stack developer. Building secure, scalable systems with Angular, Python, AI and cloud.",
   keywords: [
     "Ramzi Teber",
     "RAMSEES",
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ramziteber.vercel.app",
+    url: SITE_URL,
     title: "Ramzi Teber — Full-Stack Developer & Cybersecurity Engineer",
     description:
       "Building secure, scalable systems. Angular · Python · AI · Cloud · Networking.",

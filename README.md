@@ -1,8 +1,8 @@
 # Ramzi Teber — Portfolio
 
-> Production-grade developer portfolio. Next.js 15 · React 19 · React Three Fiber · Motion · Lenis · Tailwind.
+> Production-grade developer portfolio. Next.js 14 · React 18 · React Three Fiber · Motion · Lenis · Tailwind.
 
-**Live target:** [ramziteber.vercel.app](https://ramziteber.vercel.app)
+**Live target:** [my3d-portfolio-beta.vercel.app](https://my3d-portfolio-beta.vercel.app)
 
 ---
 
@@ -10,7 +10,7 @@
 
 | Layer | Choice |
 |---|---|
-| Framework | Next.js 15 (App Router) |
+| Framework | Next.js 14 (App Router) |
 | Language | TypeScript 5 |
 | Styling | TailwindCSS 3 + custom design tokens |
 | 3D | React Three Fiber + Drei + custom GLSL shader |
@@ -28,7 +28,7 @@
 # Install
 npm install
 
-# Dev server (uses Turbopack by default)
+# Dev server
 npm run dev
 
 # Production build
@@ -36,8 +36,6 @@ npm run build && npm start
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
-
-> **Note on React 19 RC types:** the `package.json` includes a `types-react@19.0.0-rc.1` override to silence type warnings. If you upgrade to stable React 19 later, remove the override.
 
 ## Project structure
 
@@ -63,11 +61,12 @@ src/
 | What to edit | Where |
 |---|---|
 | Personal copy (hero bio, about narrative) | `src/components/sections/hero.tsx`, `about.tsx` |
-| Project list | `src/data/projects.ts` |
+| Project list (newest first) | `src/data/projects.ts` |
 | Experience timeline | `src/data/experience.ts` |
 | Skills + galaxy nodes | `src/data/skills.ts` |
 | Colors / theme | `tailwind.config.ts` + `globals.css` |
 | Metadata / SEO | `src/app/layout.tsx` |
+| Public site address | `NEXT_PUBLIC_SITE_URL`, default in `src/data/site.ts` |
 
 ## 3D scenes
 
@@ -78,7 +77,7 @@ Both are loaded via `next/dynamic` with `ssr: false`, so they never block initia
 
 ## Adding your resume
 
-Drop `cv.pdf` in `public/` — the hero "Download Resume" button and footer link already reference `/cv.pdf`.
+Replace `public/RamziTeber_EN.pdf`. The hero button and the footer link both point to it.
 
 ## Deploying
 
