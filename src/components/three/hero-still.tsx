@@ -10,9 +10,10 @@ const RINGS = [
 /** Still version of HeroScene, for browsers that can't run it. */
 export function HeroStill() {
   return (
+    // Dimmed below lg, where the intro text runs across the globe
     <svg
       viewBox="-2.6 -2.6 5.2 5.2"
-      className="h-full w-full overflow-visible"
+      className="h-full w-full overflow-visible opacity-40 lg:opacity-100"
       aria-hidden="true"
     >
       <defs>
