@@ -75,6 +75,8 @@ src/
 
 Both are loaded via `next/dynamic` with `ssr: false`, so they never block initial paint.
 
+Each scene sits in `SceneWithFallback` (`components/three/scene-with-fallback.tsx`), which shows a still SVG version (`hero-still.tsx`, `skill-galaxy-still.tsx`) when the browser has no WebGL 2, the scene throws, or the graphics context is lost. Without WebGL 2 the 3D code is not downloaded at all. The still galaxy reads the same `src/data/skills.ts`.
+
 ## Adding your resume
 
 Replace `public/RamziTeber_EN.pdf`. The hero button and the footer link both point to it.

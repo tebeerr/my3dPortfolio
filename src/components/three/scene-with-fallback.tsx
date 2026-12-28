@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SceneErrorBoundary } from "@/components/three/scene-error-boundary";
+import { useWebGLSupport } from "@/hooks/use-webgl-support";
 
 interface SceneWithFallbackProps {
   /** The 3D scene. Pass a lazy component so its code only loads when rendered. */
@@ -18,9 +19,10 @@ export function SceneWithFallback({
   onStillChange,
 }: SceneWithFallbackProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const webgl = useWebGLSupport();
   const [failed, setFailed] = useState(false);
   const [contextLost, setContextLost] = useState(false);
-  const still = failed || contextLost;
+  const still = webgl === false || failed || contextLost;
 
   useEffect(() => {
     onStillChange?.(still);
@@ -47,7 +49,7 @@ export function SceneWithFallback({
   return (
     <div ref={containerRef} className="relative h-full w-full">
       {still && fallback}
-      {!failed && (
+      {webgl && !failed && (
         // Stays mounted while the context is lost, so the scene can resume.
         <div className={contextLost ? "invisible absolute inset-0" : "h-full w-full"}>
           <SceneErrorBoundary onError={() => setFailed(true)}>
