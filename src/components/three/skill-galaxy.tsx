@@ -4,6 +4,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Stars } from "@react-three/drei";
 import { Suspense, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import { SkillGalaxyFrame } from "@/components/three/skill-galaxy-frame";
 import { skillGroups, type Skill } from "@/data/skills";
 
 function SkillNode({
@@ -158,7 +159,7 @@ export function SkillGalaxy() {
   const [hovered, setHovered] = useState<Skill | null>(null);
 
   return (
-    <div className="relative h-[520px] w-full overflow-hidden rounded-2xl border border-edge/60 bg-bg-deep/40">
+    <SkillGalaxyFrame>
       <Canvas
         camera={{ position: [0, 1.5, 7], fov: 55 }}
         dpr={[1, 1.8]}
@@ -194,24 +195,6 @@ export function SkillGalaxy() {
           </div>
         )}
       </div>
-
-      {/* Legend */}
-      <div className="absolute bottom-4 right-4 z-10 flex flex-wrap gap-2">
-        {skillGroups.map((g) => (
-          <div
-            key={g.id}
-            className="flex items-center gap-1.5 rounded-full border border-edge/40 bg-bg-deep/60 px-2.5 py-1 backdrop-blur"
-          >
-            <span
-              className="h-1.5 w-1.5 rounded-full"
-              style={{ backgroundColor: g.hue, boxShadow: `0 0 8px ${g.hue}` }}
-            />
-            <span className="font-mono text-[10px] uppercase tracking-widest text-ink-muted">
-              {g.label}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
+    </SkillGalaxyFrame>
   );
 }
