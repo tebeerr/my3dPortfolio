@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "motion/react";
 import { ArrowDown, Download, Mail } from "lucide-react";
+import { HeroStill } from "@/components/three/hero-still";
+import { SceneWithFallback } from "@/components/three/scene-with-fallback";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 
 const HeroScene = dynamic(
@@ -51,7 +53,9 @@ export function Hero() {
       {/* 3D scene — full-bleed background */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <div className="relative h-[80vh] w-[80vh] max-h-[700px] max-w-[700px]">
-          <HeroScene />
+          <SceneWithFallback fallback={<HeroStill />}>
+            <HeroScene />
+          </SceneWithFallback>
         </div>
       </div>
 

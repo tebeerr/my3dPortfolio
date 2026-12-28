@@ -1,7 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "motion/react";
+import { SceneWithFallback } from "@/components/three/scene-with-fallback";
+import { SkillGalaxyStill } from "@/components/three/skill-galaxy-still";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Reveal } from "@/components/ui/reveal";
 import { skillGroups } from "@/data/skills";
@@ -12,6 +15,8 @@ const SkillGalaxy = dynamic(
 );
 
 export function Skills() {
+  const [still, setStill] = useState(false);
+
   return (
     <section
       id="skills"
@@ -22,11 +27,15 @@ export function Skills() {
           index="04"
           label="Technical universe"
           title="Orbiting stacks. Grounded fundamentals."
-          description="Frontend frameworks at the surface, secure infrastructure underneath. Hover the nodes — each one is a tool I reach for in production."
+          description={`Frontend frameworks at the surface, secure infrastructure underneath. ${
+            still ? "Each node" : "Hover the nodes — each one"
+          } is a tool I reach for in production.`}
         />
 
         <Reveal>
-          <SkillGalaxy />
+          <SceneWithFallback fallback={<SkillGalaxyStill />} onStillChange={setStill}>
+            <SkillGalaxy />
+          </SceneWithFallback>
         </Reveal>
 
         {/* Group detail accordion-style grid */}
