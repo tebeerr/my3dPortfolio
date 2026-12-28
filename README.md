@@ -94,7 +94,7 @@ That's it — Vercel auto-detects Next.js and ships it.
 ## Performance notes
 
 - 3D canvases are dynamically imported and gated behind `Suspense`
-- `next/font/google` is used for self-hosted, swap-strategy fonts (no FOIT)
+- Fonts live in `src/app/fonts` and load through `next/font/local` with the swap strategy (no FOIT)
 - DPR is capped at `[1, 1.8]` to avoid melting retina laptops
 - The skill galaxy uses `instancedMesh`-style geometry sharing where possible
 - Marquee uses CSS `animation` (GPU layer), not JS

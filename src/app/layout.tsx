@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Cursor } from "@/components/layout/cursor";
 import { Navbar } from "@/components/layout/navbar";
@@ -7,23 +7,24 @@ import { Footer } from "@/components/layout/footer";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll-provider";
 import { SITE_URL } from "@/data/site";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Self-hosted so builds do not depend on Google Fonts.
+const display = localFont({
+  src: "./fonts/bricolage-grotesque.woff2",
+  weight: "200 800",
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+const body = localFont({
+  src: "./fonts/outfit.woff2",
+  weight: "100 900",
   variable: "--font-body",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+const mono = localFont({
+  src: "./fonts/jetbrains-mono.woff2",
+  weight: "100 800",
   variable: "--font-mono",
   display: "swap",
 });
