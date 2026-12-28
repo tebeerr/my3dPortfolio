@@ -10,6 +10,21 @@ export type Experience = {
 };
 
 export const experiences: Experience[] = [
+  {
+    role: "Cybersecurity Engineering Intern",
+    company: "ATTIJARI BANK",
+    location: "Tunis, Tunisia",
+    period: "June — July 2026",
+    type: "work",
+    description:
+      "Two-month internship at the bank's Digital Center, where the Sentinel pentest platform began.",
+    stack: ["React", "TypeScript", "Node.js", "Python", "Nmap", "SQLmap"],
+    achievements: [
+      "Built a full-stack platform that runs a 10-phase web penetration test",
+      "Integrated tools such as Nmap, Gobuster, Nikto and SQLmap into one pipeline",
+      "Added real-time scan tracking and CVSS-scored findings",
+    ],
+  },
    {
     role: "Software developer intern",
     company: "LEPNEUMATIQUE",

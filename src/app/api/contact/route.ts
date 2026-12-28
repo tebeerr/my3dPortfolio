@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { SITE_URL } from "@/data/site";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -79,7 +80,7 @@ function buildHtml({ name, email, message }: ContactPayload): string {
   return `
     <div style="font-family: 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; padding: 32px; background: #070a10; color: #e6f1ff; border: 1px solid rgba(100,255,218,0.15); border-radius: 12px;">
       <h2 style="margin: 0 0 4px; font-size: 20px; color: #64ffda;">New portfolio message</h2>
-      <p style="margin: 0 0 24px; font-size: 13px; color: #8892b0;">from ramziteber.vercel.app</p>
+      <p style="margin: 0 0 24px; font-size: 13px; color: #8892b0;">from ${new URL(SITE_URL).host}</p>
 
       <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
         <tr>

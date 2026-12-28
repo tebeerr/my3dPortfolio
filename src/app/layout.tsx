@@ -1,28 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Cursor } from "@/components/layout/cursor";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll-provider";
+import { SITE_URL } from "@/data/site";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Self-hosted so builds do not depend on Google Fonts.
+const display = localFont({
+  src: "./fonts/bricolage-grotesque.woff2",
+  weight: "200 800",
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+const body = localFont({
+  src: "./fonts/outfit.woff2",
+  weight: "100 900",
   variable: "--font-body",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+const mono = localFont({
+  src: "./fonts/jetbrains-mono.woff2",
+  weight: "100 800",
   variable: "--font-mono",
   display: "swap",
 });
@@ -34,13 +36,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ramziteber.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Ramzi Teber — Full-Stack Developer & Cybersecurity Engineer",
     template: "%s · Ramzi Teber",
   },
   description:
-    "Ramzi Teber (RAMSEES) — Engineering student in IT Systems Security & Networks at TEK-UP, full-stack developer at KARMA SOLUTION. Building secure, scalable systems with Angular, Python, AI and cloud.",
+    "Ramzi Teber (RAMSEES) — Engineering student in IT Systems Security & Networks at TEK-UP and full-stack developer. Building secure, scalable systems with Angular, Python, AI and cloud.",
   keywords: [
     "Ramzi Teber",
     "RAMSEES",
@@ -58,7 +60,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ramziteber.vercel.app",
+    url: SITE_URL,
     title: "Ramzi Teber — Full-Stack Developer & Cybersecurity Engineer",
     description:
       "Building secure, scalable systems. Angular · Python · AI · Cloud · Networking.",
