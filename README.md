@@ -1,6 +1,6 @@
 # Ramzi Teber — Portfolio
 
-> Production-grade developer portfolio. Next.js 14 · React 18 · React Three Fiber · Motion · Lenis · Tailwind.
+> Production-grade developer portfolio. Next.js 16 · React 19 · React Three Fiber · Motion · Lenis · Tailwind.
 
 **Live target:** [my3d-portfolio-beta.vercel.app](https://my3d-portfolio-beta.vercel.app)
 
@@ -10,7 +10,7 @@
 
 | Layer | Choice |
 |---|---|
-| Framework | Next.js 14 (App Router) |
+| Framework | Next.js 16 (App Router) |
 | Language | TypeScript 5 |
 | Styling | TailwindCSS 3 + custom design tokens |
 | 3D | React Three Fiber + Drei + custom GLSL shader |

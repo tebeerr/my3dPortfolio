@@ -9,8 +9,11 @@ const nextConfig = {
       },
     ],
   },
+  // Keeps `next dev` from adding an AGENTS.md file to the repo (with agentUpgrade below).
+  agentRules: false,
   transpilePackages: ["three"],
   experimental: {
+    agentUpgrade: false,
     optimizePackageImports: ["lucide-react", "motion"],
   },
 };
